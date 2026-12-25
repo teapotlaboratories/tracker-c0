@@ -92,7 +92,7 @@ stateDiagram-v2
 ### Estimated sleep budget
 
 Datasheet typical values, **not measured yet**. Details and sources are in the
-[Rev 4 change report](docs/worklog/2026-11-19-rev4-changes.html).
+[Rev 4 change report](docs/worklog/2026-11-19-rev4-changes.md).
 
 | In deep sleep | Current |
 |---|---|
@@ -173,7 +173,7 @@ python3 hardware/tools/fab/check_production.py   # board, BOM, CPL and PCBWay fi
 ```
 
 The production check for PCBWay (BOM and CPL verification, board-edge and stencil fixes, part swaps) is in
-[`docs/worklog/2026-11-19-pcbway-readiness.html`](docs/worklog/2026-11-19-pcbway-readiness.html).
+[`docs/worklog/2026-11-19-pcbway-readiness.md`](docs/worklog/2026-11-19-pcbway-readiness.md).
 
 ## What changed in Rev 5 (in progress)
 
@@ -197,8 +197,8 @@ The Rev 4 files as ordered from PCBWay are tagged `rev4`.
 - **Schematic readability** and a refreshed set of production files.
 
 The full report with before/after schematic, PCB and 3D views is
-[`docs/worklog/2026-11-19-rev4-changes.html`](docs/worklog/2026-11-19-rev4-changes.html). Download or clone the
-repository and open it in a browser; GitHub shows HTML files as source.
+[`docs/worklog/2026-11-19-rev4-changes.md`](docs/worklog/2026-11-19-rev4-changes.md). The same report with interactive
+before/after sliders is the `.html` file beside it: clone the repository and open it in a browser.
 
 ## Repository layout
 
