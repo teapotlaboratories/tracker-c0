@@ -175,6 +175,59 @@ python3 hardware/tools/fab/check_production.py   # board, BOM, CPL and PCBWay fi
 The production check for PCBWay (BOM and CPL verification, board-edge and stencil fixes, part swaps) is in
 [`docs/worklog/2026-11-19-pcbway-readiness.md`](docs/worklog/2026-11-19-pcbway-readiness.md).
 
+## Case and assembly
+
+<p align="center"><a href="docs/images/case/tracker-c0-case-assembly.mp4"><img src="docs/images/case/tracker-c0-case-assembly.webp" alt="Tracker C0 case assembly: magnets, battery, board and lid, then buttons, LEDs and USB-C" width="300"></a></p>
+
+The preview above is a small, silent copy of the assembly video. The full video (1080 × 1920, 46 s, 17 MB) is
+[`docs/images/case/tracker-c0-case-assembly.mp4`](docs/images/case/tracker-c0-case-assembly.mp4): use the download
+button on that page, or play it from a clone.
+
+The case is a two-part resin print, 88.2 × 54.4 × 14.1 mm, with the battery under the board and eight magnets hidden
+in the floor so the tracker sticks to steel. Reset and boot are pressed through two springy tabs cut into the lid.
+The video is a render: **the case is designed in CAD and has not been printed or fitted yet.**
+
+This case is for a board **without J4**: the battery leads are soldered to the J4 pads. A Rev 4 or Rev 5 board with
+J4 fitted does not fit, because the connector is taller than the lid allows.
+
+### Print files
+
+| File | What |
+|---|---|
+| [`hardware/case/slim_base.stl`](hardware/case/slim_base.stl) ([3MF](hardware/case/slim_base.3mf)) | Base: battery bay, board support and eight magnet pockets. 88.2 × 54.4 × 10.2 mm |
+| [`hardware/case/slim_lid.stl`](hardware/case/slim_lid.stl) ([3MF](hardware/case/slim_lid.3mf)) | Lid: button tabs, LED holes, USB-C and Qwiic openings. 88.2 × 54.4 × 5.3 mm |
+| [`hardware/case/tracker-c0-case-slim_assembly.step`](hardware/case/tracker-c0-case-slim_assembly.step) | Case, board and battery in place, for CAD (Git LFS) |
+
+### Case BOM
+
+| Item | Qty | Part | Link |
+|---|---|---|---|
+| Base | 1 | Resin print of `slim_base.stl` | [file](hardware/case/slim_base.stl) |
+| Lid | 1 | Resin print of `slim_lid.stl` | [file](hardware/case/slim_lid.stl) |
+| Resin | | Tough or ABS-like resin. The button tabs were sized with Formlabs Tough 1500 Resin V2 data | [Formlabs](https://formlabs.com/store/materials/tough-1500-resin/) |
+| Battery | 1 | 405060 LiPo, 3.7 V, 4.0 × 50 × 60 mm, listed as 1500 mAh; leads soldered to the board | [AliExpress](https://www.aliexpress.com/item/1005009276730173.html), variant "405060 1500mAh" |
+| Magnets | 8 | Neodymium block, 20 × 10 × 2 mm | [AliExpress](https://www.aliexpress.us/item/3256809503208522.html), variant "20x10x2mm" |
+| Pad | 1 | 0.5 mm foam or Kapton, between battery and board | |
+| Glue | | CA gel or epoxy, a few dots per magnet | |
+| Board | 1 | Tracker C0, assembled, without J4 | [production files](hardware/kicad/production) |
+
+The battery and magnet listings give no datasheet. The battery capacity is the seller's figure, and the magnet grade
+and coating are not stated.
+
+### Assembly
+
+1. Glue the eight magnets into the pockets in the base, the same pole up on all eight, and let the glue cure.
+2. Stick the pad on the battery and lay the battery in the bay, on top of the magnets.
+3. Check the polarity with a meter, then solder the battery leads to the J4 pads (+BATT and GND).
+4. Lay the board on the battery and the support block.
+5. Press the lid on.
+
+### Not verified yet
+
+- Nothing has been printed: the lid fit, the button tabs and the connector openings are untested.
+- The battery's real size and capacity, and whether its protection circuit holds during the modem's transmit bursts.
+- Magnet grip through the 0.4 mm floor, and LTE antenna performance on a steel surface.
+
 ## What changed in Rev 5 (in progress)
 
 - **Fiducials:** three global fiducials on the top side (FID1-FID3: 1 mm copper in a 2 mm mask opening) for
@@ -206,10 +259,11 @@ before/after sliders is the `.html` file beside it: clone the repository and ope
 hardware/
   kicad/          KiCad 10 project, libraries, 3D models
     production/   Gerbers, BOM, CPL, manufacturing notes, interactive BOM
+  case/           Case print files (STL, 3MF) and the assembly STEP
   tools/fab/      Production export and pre-order check
   tools/ibom/     Interactive BOM generator
 docs/
-  images/         README images and report images (Git LFS)
+  images/         README images, the case assembly video and report images (Git LFS)
   worklog/        Design change reports
 ```
 
