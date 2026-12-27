@@ -183,6 +183,9 @@ The preview above is a small, silent copy of the assembly video. The full video 
 [`docs/images/case/tracker-c0-case-assembly.mp4`](docs/images/case/tracker-c0-case-assembly.mp4): use the download
 button on that page, or play it from a clone.
 
+> **Warning:** the preview and the video show the battery wires swapped: black on the + pad, red on the − pad. Do not copy
+> the wire colours. Follow the **+** mark beside J4 on the board, and check the battery leads with a meter before soldering.
+
 The case is a two-part resin print, 88.2 × 54.4 × 14.1 mm, with the battery under the board and eight magnets hidden
 in the floor so the tracker sticks to steel. Reset and boot are pressed through two springy tabs cut into the lid.
 The video is a render: **the case is designed in CAD and has not been printed or fitted yet.**
