@@ -1,6 +1,6 @@
 # Tracker C0: Low-power Cellular GPS Tracker
 
-![Tracker C0 Rev 5, 3D render](docs/images/tracker-c0-rev5-3d-iso.webp)
+![Tracker C0 Rev 5, 3D render with the main parts labelled: LTE antenna, GPS, LTE Cat-1 modem, ESP32-S3, USB-C, battery, motion sensor and SIM](docs/images/tracker-c0-rev5-3d-labels.webp)
 
 Tracker C0 is a small, low-cost tracker board from Teapot Laboratories. It reports its position over LTE Cat-1 and is
 meant to run for **at least a year on one battery**. To get there it spends almost all of its time in deep sleep,
